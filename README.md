@@ -252,8 +252,7 @@ shown with Realtek's name for it (for example *RTL8153UG* or *RTL8156BG*). The c
 efuse is read and written: Realtek uses three efuse protocols (*type 1*, *type 2 (dword)*, *type 3
 (V3)*), and `RTL8153` alone comes with all three depending on the revision. Reading matches Realtek's
 tool byte for byte on type 2 (RTL8156B) and type 3 (RTL8153UG, RTL8153E) cards; writing is proven on
-type 2 and type 3. On a type 1 chip the window warns before a burn that this protocol is not yet
-proven on hardware.
+all three: type 1 (`0xCFDB = 0x03` on an RTL8153B), type 2 and type 3.
 
 The settings dump also tells a **factory** card from a **modified** one: Realtek's tool ends its
 programming with a stamp (its version), so any record after that stamp was added later — the dump
@@ -313,7 +312,6 @@ you have one of these, your result would settle it — good or bad:
 
 | Your card | What is unproven | How to spot it |
 |---|---|---|
-| **Older RTL8152 / RTL8153 / RTL8153B** | the efuse protocol *type 1* (the window says so) | *Details* → *Efuse: type 1 protocol* |
 | **A "BasicFunc" card** | turning the driver profile into *Mapt* by burning a new USB revision | the Windows tile says *"off in the driver (BasicFunc)"*; USB revision ending in `F` |
 | **RTL8156 / 8156B with a BasicFunc revision** | the same, written as several efuse dwords | as above, on a 2.5G card |
 

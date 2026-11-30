@@ -21,7 +21,7 @@ A record the chip does not need is skipped; 0xCFDB is only ever written whole, n
 They go back to back right after the last record (no FF gap - FF ends the records), in the order cfdb, ad, rev,
 and the chip applies them at power-on, so re-plug the card afterwards. The chip type picks the efuse protocol,
 the way Realtek's own tool does:
-  type 1          byte by byte, 0xDD00 with Realtek's bit rotation          - not yet proven on hardware
+  type 1          byte by byte, 0xDD00 with Realtek's bit rotation          - proven (0xCFDB = 0x03, RTL8153B)
   type 2 (dword)  four bytes at a time through 0xDD04                       - proven for efuse.py's single aligned
                                                                               record; several dwords - not yet
   type 3 (V3)     byte by byte, 0xDD00 with prepare / write / finish bits   - proven (the -AD marker, RTL8153E)
@@ -49,7 +49,7 @@ ORDER = ("cfdb", "ad", "rev")        # the records, in burn order
 WHAT = {"cfdb": "0xCFDB = 0x03, both clone bits: Windows and pre-boot",
         "ad": "USB_MISC_0 = 0x1000, the -AD marker: Linux",
         "rev": "USB revision, driver profile BasicFunc -> Mapt: Windows (experimental)"}
-PROVEN = {EFUSE_DWORD: False, EFUSE_OLD: False, EFUSE_V3: True}   # this tool's writes, burned on a real card?
+PROVEN = {EFUSE_DWORD: False, EFUSE_OLD: True, EFUSE_V3: True}   # this tool's writes, burned on a real card?
 #   type 2 is proven for efuse.py's one aligned dword; this tool's multi-dword path has not run on hardware yet
 
 

@@ -4,8 +4,8 @@
   offers the fix that fits this card - burn the AUX bit into efuse (permanent) - or says honestly that
   nothing can be done. Details (inline, under the buttons): registers, markers and the settings dump.
   Backend (tools/): diag.py, settings.py, efuse.py, marker.py - one DLL layer (rtldiag.py).
-  marker.py (the "Enable Linux" card on a plain RTL8153): proven with the V3 efuse protocol (RTL8153E);
-  type 1 is not yet proven - the card says so before a burn.
+  marker.py (the "Enable Linux" card on a plain RTL8153): proven with the V3 efuse protocol (RTL8153E) and
+  with type 1 (0xCFDB = 0x03 on an RTL8153B).
   Run as ADMIN (Card-Inspector.bat self-elevates):  powershell.exe -STA -File card-inspector.ps1
   -Demo renders with synthetic data (no hardware, no vendor DLL, made-up MACs).
   -Screenshot <png> [-State red|green|plain|dry|details|efuse] saves one state to a PNG (implies -Demo).
@@ -18,7 +18,7 @@ $ErrorActionPreference = 'Stop'
 $ROOT    = Split-Path -Parent $MyInvocation.MyCommand.Path
 $TOOLS   = Join-Path $ROOT 'tools'
 $PY      = 'python'
-$Version = '0.4.2'
+$Version = '0.4.3'
 $script:DemoMode = $Demo.IsPresent -or ($Screenshot -ne '')
 $DEMO_RED_GUID   = '{11111111-1111-1111-1111-111111111111}'
 $DEMO_GREEN_GUID = '{22222222-2222-2222-2222-222222222222}'
